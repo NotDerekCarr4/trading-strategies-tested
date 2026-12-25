@@ -1,4 +1,4 @@
-# Honest backtesting notes
+# Trading strategies tested
 
 I'm NDC4. I trade my own money, and over the past few weeks I have tested a lot of trading ideas with code. Most of them failed once I added trading costs and compared them with simply holding an index fund. This repo collects what I learned about testing a strategy honestly, the results of some of the tests that failed, and a few small Python tools I now use before I trust a backtest.
 
