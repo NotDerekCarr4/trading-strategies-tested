@@ -55,6 +55,8 @@ Source: David H. Bailey and Marcos López de Prado, "The Deflated Sharpe Ratio: 
 
 `backtest_tools/deflated_sharpe.py` implements it. In my tests I applied it to the excess return over SPY.
 
+Why the excess return, and not the strategy's own returns? Tested against zero, almost any strategy that makes money looks significant. When I ran it that way on ten blends of SPY with factor ETFs, every blend scored about 0.99, which tells you nothing. My goal was to beat SPY, so the question to test is whether the return *over SPY* is better than luck.
+
 ## 7. Check the code against the rules before looking at results
 
 Before computing any performance, I run small checks:
@@ -63,6 +65,8 @@ Before computing any performance, I run small checks:
 - **Schedule:** if a rule may only change at certain times (for example, the last trading day of a week or month), check that the signal never changes at other times.
 
 `backtest_tools/lookahead.py` has both checks, and the examples run them on synthetic data.
+
+**Why I started doing this.** One test used a weekly rule: pick a defensive fund at the end of each week and hold it until the next. My study notes described it that way. But when I later built a tracker to follow the rule going forward, the tracker only matched the backtest if it re-picked the defensive fund every day. The code had been doing that all along. 36 of the strategy's 130 trades were decided on days when the rule said nothing should change, mostly switches between two bond funds. Fixing it changed the in-sample result from 13.54% a year to 13.97%, and didn't change the pass/fail verdict. I kept the original result as the official one and recorded the weekly version as a correction. The lesson: notes describing what the code does are not evidence. A test is. Since then, every study starts with tests that the code follows the written rules, and the results summary opens with a PASS or FAIL line for them.
 
 ## 8. Don't treat a period as out-of-sample if the idea came from it
 
