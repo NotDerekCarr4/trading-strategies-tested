@@ -4,6 +4,12 @@ I'm NDC4, a manual stock trader learning to use automated trading systems, built
 
 Nothing here is a recommendation to buy or sell anything. It is a record of tests, including the ones that didn't work.
 
+## What's next
+
+I'll update this page as new results come in, good or bad.
+
+More results are on the way. A six-month forward test is scheduled to run from January through June 2027. The rules were locked before it starts, and it runs on new market data with paper money, not real money. I'll share what I can once it wraps up in June.
+
 ## What I learned
 
 1. **Write the rules down before you run the test.** If the rules can change after you see the result, the result doesn't tell you much. Most of my tests were preregistered: rules, dates, costs and the pass bar were written first. One early intraday grid was not, and I count that against it.
