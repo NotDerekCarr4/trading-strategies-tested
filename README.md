@@ -1,6 +1,6 @@
 # Trading strategies tested
 
-I'm NDC4, a manual stock trader learning to use automated trading systems, built around clear rules and market techniques, to develop alpha (returns that beat the market). Over the past few weeks I have tested a lot of trading ideas with code. Most of them failed once I added trading costs and compared them with simply holding an index fund. This repo collects what I learned about testing a strategy honestly, the results of some of the tests that failed, and a few small Python tools I now use before I trust a backtest.
+Over the past few weeks I have tested a lot of trading ideas with code. Most of them failed once I added trading costs and compared them with simply holding an index fund. This repo collects what I learned about testing a strategy honestly, the results of some of the tests that failed, and a few small Python tools I now use before I trust a backtest.
 
 Nothing here is a recommendation to buy or sell anything. It is a record of tests, including the ones that didn't work.
 
