@@ -1,0 +1,22 @@
+1) Costs and execution timing (synthetic prices, seed 7)
+   case                                   CAGR  Sharpe   max DD
+   buy and hold                         -4.92%   -0.19  -61.32%
+   trend, next day, no costs             1.40%    0.18  -19.22%
+   trend, next day, 5 bps/side           0.59%    0.11  -21.33%
+   trend, same-day fill (lookahead)     25.99%    1.97   -7.18%
+   peeking signal, next day             25.99%    1.97   -7.18%
+
+2) Lookahead and schedule checks (synthetic prices)
+   trailing 50-day trend signal       PASS
+   centered 11-day average            FAIL (35 of 35 checked rows)
+   signal shifted to use tomorrow     FAIL (35 of 35 checked rows)
+   weekly rule held between week ends PASS
+   daily signal checked against weekly schedule FAIL (11 off-schedule changes, as expected)
+
+3) Deflated Sharpe ratio (made-up inputs, daily Sharpe units)
+   observed annualized Sharpe 1.00 over 1000 days
+     trials  trial SR std (ann.)  hurdle SR (ann.)    DSR
+          1                 0.50              0.00  0.977
+         10                 0.50              0.79  0.664
+        100                 0.50              1.27  0.299
+        100                 1.00              2.53  0.001
